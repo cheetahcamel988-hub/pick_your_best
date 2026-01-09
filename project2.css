@@ -1,0 +1,448 @@
+body { 
+    margin:0; font-family: Arial, sans-serif; 
+    background:#121212;
+    color:#fff; 
+}
+header {
+    background: #141414;
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    border-bottom: 1px solid #252525;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.header-right {
+    display: flex;
+    align-items: center;
+}
+.user-stack {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.profile-gate {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 4px 12px 4px 4px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.05);
+}
+.profile-gate:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+.avatar-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%; /* ทำให้เป็นวงกลม */
+    border: 2px solid #00a2ff; /* เส้นขอบสีฟ้า */
+    overflow: hidden;
+    background: #252525;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.avatar-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* ให้รูปเต็มวงกลมพอดี */
+}
+.profile-name {
+    margin-left: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+}
+.logout-minimal-btn {
+    display: flex;
+    align-items: center;
+    color: #666;
+    transition: 0.2s;
+}
+
+.logout-minimal-btn:hover {
+    color: #ff4d4d;
+}
+.auth-stack {
+    display: flex;
+    gap: 10px;
+}
+header .logo { 
+    color: #00a2ff; 
+    font-size: 35px; 
+    font-weight: bold;
+    cursor: pointer; /* บังคับให้เป็นรูปมือเสมอ */
+    
+    /* แก้ไขการคลุมดำ/คุมตัวหนังสือ */
+    user-select: none;           /* มาตรฐาน */
+    -webkit-user-select: none;    /* สำหรับ Safari/Chrome */
+    -moz-user-select: none;       /* สำหรับ Firefox */
+    -ms-user-select: none;        /* สำหรับ IE/Edge */
+    
+    display: inline-block; 
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+header .logo:hover {
+    transform: scale(1.05);
+    text-shadow: 0 0 15px rgba(0, 162, 255, 0.5);
+    color: #33b5ff;
+    /* มั่นใจว่าตอน hover ก็ยังเป็นรูปมือ ไม่ใช่ตัว I */
+    cursor: pointer; 
+}
+header .button  { 
+    margin-left: 10px; 
+    background: #00a2ff; 
+    border: none; 
+    padding: 12px 32px; 
+    color: #fff; 
+    border-radius: 10px; 
+    cursor: pointer;
+    float: right; /* ทำให้ปุ่มอยู่ขวาสุด */
+    transition: background-color 0.3s ease, transform 0.3s ease; /* เพิ่มการอนิเมชั่นเมื่อ hover */
+}
+header .button:hover {
+    background-color: #0078a9; /* เปลี่ยนสีเมื่อ hover */
+    transform: scale(1.1); /* ขยายขนาดปุ่มเมื่อ hover */
+}
+
+/* เน้นแค่ปุ่ม Create ให้เป็นสีฟ้า */
+.header.button.create-btn {
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
+}
+.create-btn { background: #00a2ff; color: white; }
+.header.button:hover {
+    opacity: 0.8;
+    transform: translateY(-1px);
+}
+
+.filters { 
+    display:flex; 
+    gap:10px; 
+    padding:1px 20px;
+}
+select { 
+    padding:8px; 
+    border-radius:10px; 
+    border:none; 
+}
+.grid { 
+    display:grid; 
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); 
+    gap:20px; 
+    padding:20px;
+} 
+.card { 
+    background:#1f1f1f; 
+    border-radius:14px; 
+    overflow:hidden; 
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* เพิ่มการอนิเมชั่นการ์ด */
+}
+.card:hover {
+    transform: scale(1.05); /* ขยายการ์ดเมื่อ hover */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4); /* เพิ่มเงาให้การ์ดเมื่อ hover */
+}
+.card img { 
+    width:100%; 
+    height:180px; 
+    object-fit:cover; 
+}
+.card .content { 
+    padding:12px; 
+}
+.badge { 
+    background:#000; 
+    padding:1px 10px; 
+    border-radius:8px; 
+    font-size:18px; 
+    display:inline-block; 
+    margin-bottom:6px; 
+}
+
+.filter-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 40px; /* เพิ่มพื้นที่ว่างด้านบน-ล่าง */
+    max-width: 1400px;  /* จำกัดความกว้างไม่ให้แผ่จนเกินไป */
+    margin: 0 auto;     /* จัดกึ่งกลางหน้าจอ */
+    gap: 20px;
+}
+
+.filters {
+    display: flex;
+    gap: 12px;
+}
+
+.filters select {
+    background: #2a2a2a; 
+    color: #efefef;
+    padding: 10px 18px;
+    border: 1px solid #3d3d3d;
+    border-radius: 12px; 
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23666' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: calc(100% - 12px) center;
+    padding-right: 35px;
+}
+.filters select:hover {
+    border-color: #00a2ff;
+    background-color: #333;
+}
+
+.search-container {
+    flex-grow: 1;
+    max-width: 500px;
+    position: relative;
+}
+.search-container::before {
+    content: '🔍';
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    opacity: 0.5;
+    pointer-events: none;
+}
+#search {
+    width: 100%;
+    padding: 12px 20px 12px 45px; /* เผื่อที่ด้านซ้ายให้ไอคอน */
+    background: #1c1c1e;
+    border: 1px solid #333;
+    border-radius: 50px; /* ทรงมนยาว (Pill shape) ดูทันสมัยกว่า */
+    color: white;
+    font-size: 15px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+#search:focus {
+    outline: none;
+    border-color: #00a2ff;
+    background: #252525;
+    box-shadow: 0 0 0 4px rgba(0, 162, 255, 0.15); /* แสงฟุ้งรอบๆ */
+    max-width: 550px; /* ขยายกว้างขึ้นเล็กน้อยตอนพิมพ์ */
+}
+
+
+/* ป้องกัน CSS เดิมขัดขวาง */
+.publish-grid {
+    display: none; /* ซ่อนไว้เพราะควรอยู่ในหน้าสร้างเกมเท่านั้น */
+}
+.create-btn {
+    background: #00a2ff !important;
+    color: white !important;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.create-btn:hover {
+    background: #0088d6 !important;
+    transform: translateY(-2px);
+}
+.game-card {
+    background: #1c1c1e;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: 0.3s;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+.search-container {
+    flex-grow: 1;
+    max-width: 600px;
+    margin-left: 20px;
+}
+.game-card:hover {
+    transform: translateY(-8px);
+    border-color: #00a2ff;
+}
+
+.card-image {
+    position: relative;
+    height: 180px;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* บนซ้าย: Badge จำนวนรูป */
+.choices-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    z-index: 2;
+}
+
+/* ล่างซ้าย: จำนวนการเล่น */
+.play-tag {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.card-info {
+    padding: 15px;
+}
+
+.card-info h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-info p {
+    font-size: 13px;
+    color: #8e8e93;
+    height: 36px;
+    overflow: hidden;
+}
+
+/* ล่างขวา: User Meta */
+.user-meta {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; /* ชิดขวา */
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.user-meta span {
+    font-size: 12px;
+    color: #8e8e93;
+}
+
+.user-meta img {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid #00a2ff;
+}
+/* จัดการ Layout ของ Grid ให้เรียงสวยงาม */
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+    gap: 25px;
+    padding: 0 40px 40px 40px; /* ลด padding-top เพราะมีส่วน search คุมอยู่แล้ว */
+}
+
+/* ปรับแต่งตัวการ์ดเกม */
+.game-card {
+    background: #1a1a1a;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s;
+    cursor: pointer;
+    border: 1px solid #333;
+    display: flex;
+    flex-direction: column; /* บังคับให้เนื้อหาเรียงจากบนลงล่าง */
+    height: 100%; /* ให้การ์ดทุกใบสูงเท่ากัน */
+}
+
+/* ส่วนของรูปภาพหน้าปก */
+.card-image {
+    width: 100%;
+    height: 180px; /* กำหนดความสูงคงที่ */
+    position: relative;
+    background: #000;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* สำคัญ: ทำให้รูปเต็มกรอบพอดีโดยไม่เสียสัดส่วน */
+}
+
+/* ส่วนข้อมูลใต้รูป */
+.card-info {
+    padding: 15px;
+    color: white;
+    flex-grow: 1;
+}
+
+.card-info h3 {
+    margin: 0 0 8px 0;
+    font-size: 1.1rem;
+    color: #00a2ff; /* สีฟ้าตามธีมของคุณ */
+}
+.category-tag {
+    color: #00bcd4;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+/* สไตล์ของปุ่มลอย */
+.floating-btn {
+    position: fixed;            /* ทำให้ติดอยู่กับหน้าจอ */
+    bottom: 30px;               /* ระยะห่างจากด้านล่าง */
+    right: 30px;                /* ระยะห่างจากด้านขวา */
+    background: linear-gradient(135deg, #00a2ff 0%, #0056b3 100%); /* ไล่เฉดสี */
+    color: white;               /* สีตัวอักษร */
+    padding: 15px 25px;         /* ขนาดความกว้าง-สูง */
+    border-radius: 50px;        /* ความโค้งมน (ทรงวงรี) */
+    text-decoration: none;      /* เอาเส้นใต้ลิงก์ออก */
+    display: flex;
+    align-items: center;
+    gap: 10px;                  /* ระยะห่างไอคอนกับข้อความ */
+    font-weight: bold;
+    font-family: 'Inter', sans-serif;
+    box-shadow: 0 10px 25px rgba(0, 162, 255, 0.4); /* เพิ่มเงาให้ดูมีมิติ */
+    transition: all 0.3s ease;  /* ความสมูทเวลาทำเอฟเฟกต์ */
+    z-index: 9999;              /* ให้อยู่เหนือทุกเลเยอร์ */
+}
+
+/* เอฟเฟกต์ตอนเอาเมาส์ไปชี้ (Hover) */
+.floating-btn:hover {
+    transform: translateY(-5px); /* ขยับขึ้นเล็กน้อย */
+    box-shadow: 0 15px 30px rgba(0, 162, 255, 0.6); /* เงาเข้มขึ้น */
+    filter: brightness(1.1);     
+    color: white;
+}
+
+/* เอฟเฟกต์ตอนกดปุ่ม (Active) */
+.floating-btn:active {
+    transform: scale(0.95);      /* ปุุ่มบุบลงเล็กน้อยเวลาคลิก */
+}
+
+/* ปรับแต่งสำหรับหน้าจอมือถือให้เล็กลง */
+@media (max-width: 600px) {
+    .floating-btn {
+        bottom: 20px;
+        right: 20px;
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+}

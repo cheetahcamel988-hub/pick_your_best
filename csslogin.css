@@ -1,0 +1,149 @@
+/* --- Global & Background --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    /* พื้นหลังแบบไล่เฉดมืดๆ ดูมีมิติ */
+    background: radial-gradient(circle at center, #1a1a1a 0%, #050505 100%);
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* --- Login Wrapper --- */
+.login-wrapper {
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+    z-index: 1;
+}
+.back-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #666; /* สีเทาเข้มตอนปกติ */
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 15px; /* ระยะห่างก่อนถึงตัวกล่อง Register */
+    transition: all 0.2s ease;
+}
+/* --- Card Style (Premium Look) --- */
+.login-container {
+    background: rgba(255, 255, 255, 0.03); /* โปร่งแสงนิดๆ */
+    backdrop-filter: blur(15px); /* เอฟเฟกต์กระจกฝ้า */
+    padding: 50px 40px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+.logo-text {
+    font-size: 28px;
+    font-weight: 800;
+    display: inline-block; /* บังคับให้เป็น block เพื่อให้ Gradient แสดงผลแม่นยำ */
+    color: #00a2ff; /* Fallback: สีสำรองถ้า Browser ไม่รองรับ Gradient */
+    
+    background: linear-gradient(90deg, #00a2ff, #00ffcc);
+    -webkit-background-clip: text; /* สำหรับ Chrome, Safari, Edge */
+    background-clip: text;         /* มาตรฐาน (สำหรับอนาคตและ Firefox) */
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+}
+
+h2 {
+    font-size: 16px;
+    font-weight: 400;
+    color: #888;
+    margin-bottom: 35px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* --- Input Groups --- */
+.input-group {
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    font-size: 12px;
+    color: #00a2ff; /* สีฟ้าเน้น */
+    margin-bottom: 8px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: white;
+    font-size: 15px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #00a2ff;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 20px rgba(0, 162, 255, 0.15);
+}
+
+/* --- Login Button (Modern Gradient) --- */
+.login-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #00a2ff 0%, #0077ff 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0, 119, 255, 0.3);
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 25px rgba(0, 119, 255, 0.4);
+    filter: brightness(1.1);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+}
+
+/* --- Footer Links --- */
+.footer-text {
+    margin-top: 30px;
+    font-size: 14px;
+    color: #666;
+}
+
+.footer-text a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 1px solid #00a2ff;
+    padding-bottom: 2px;
+    transition: 0.3s;
+}
+
+.footer-text a:hover {
+    color: #00a2ff;
+}

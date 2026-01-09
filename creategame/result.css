@@ -1,0 +1,127 @@
+:root {
+    --bg-color: #121212;
+    --card-bg: #1e1e1e;
+    --input-bg: #2a2a2a;
+    --text-main: #ffffff;
+    --text-muted: #a0a0a0;
+    --accent-red: #ef4444; /* สีแดงส้ม UwUFUFU */
+    --border-color: #333333;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+}
+
+.main-container {
+    width: 100%;
+    max-width: 800px;
+    padding: 20px;
+}
+
+.page-title {
+    font-size: 32px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.create-card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.input-group {
+    margin-bottom: 25px;
+}
+
+.input-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.input-group input, .input-group textarea {
+    width: 100%;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px 15px;
+    color: white;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.input-group textarea {
+    height: 100px;
+    resize: none;
+}
+
+/* ส่วน Upload Image สไตล์ต้นฉบับ */
+.cover-dropzone {
+    width: 100%;
+    height: 250px;
+    background-color: var(--input-bg);
+    border: 2px dashed var(--border-color);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.cover-dropzone:hover {
+    border-color: var(--accent-red);
+}
+
+.placeholder-content {
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.icon-box {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 10px;
+    opacity: 0.6;
+}
+
+#coverPreview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ปุ่ม Choices สไตล์รูปที่ 2 */
+.action-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 30px;
+}
+
+.btn-choices {
+    background-color: var(--accent-red);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 16px;
+    transition: transform 0.2s ease;
+}
+
+.btn-choices:hover {
+    background-color: #dc2626;
+    transform: translateY(-2px);
+}
